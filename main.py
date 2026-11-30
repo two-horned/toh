@@ -13,7 +13,7 @@ class ToH:
     self.middle = []
     self.right = []
 
-  def _towerToField(self, t: Tower) -> list(int):
+  def _towerToField(self, t: Tower) -> list[int]:
     match t:
       case Tower.LEFT: return self.left
       case Tower.MIDDLE: return self.middle
@@ -48,7 +48,7 @@ def renameML(t: Tower):
     case Tower.MIDDLE: return Tower.LEFT
     case Tower.RIGHT: return t
 
-def solution_sequence(n: int) -> [(Tower, Tower)]:
+def solution_sequence(n: int) -> list[tuple[Tower, Tower]]:
   if not n: return []
   tmp = solution_sequence(n - 1)
   return\
