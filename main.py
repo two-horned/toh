@@ -26,7 +26,7 @@ class ToH:
     if not y or y[-1] > a: y.append(a)
     else:
       x.append(a)
-      raise("Hanoi rule violated.")
+      raise ValueError("Hanoi rule violated.")
 
   def solve(self):
     assert len(self.middle) == 0, "not a starting position"
@@ -56,12 +56,9 @@ def solution_sequence(n: int) -> list[tuple[Tower, Tower]]:
     [(Tower.LEFT, Tower.RIGHT)] +\
     list(map(lambda x: tuple(map(renameML, x)),tmp))
   
-
-def main():
+if __name__ == "__main__":
   n = int(input("Tower height: "))
   t = ToH(n)
   print("Before", t)
   t.solve()
   print("After", t)
-
-main()
