@@ -31,7 +31,12 @@ class ToH:
   def solve(self):
     assert len(self.middle) == 0, "not a starting position"
     assert len(self.right) == 0, "not a starting position"
-    for (x,y) in solution_sequence(len(self.left)): self.move(x,y)
+    def solve_rec(n: int, src: list[int], aux: list[int], dst: list[int]):
+      if not n: return
+      solve_rec(n-1, src, dst, aux)
+      dst.append(src.pop())
+      solve_rec(n-1, aux, src, dst)
+    solve_rec(len(self.left), self.left, self.middle, self.right)
 
   def __str__(self) -> str:
     return f"Left: {self.left}, Middle: {self.middle}, Right: {self.right}"
